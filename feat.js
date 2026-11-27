@@ -13,14 +13,14 @@ setInterval(function(){if(document.hidden)return;tm[day()]=(tm[day()]||0)+10;s('
 function mark(){var a=g('sd-active',{});a[day()]=1;s('sd-active',a)}
 // questions
 function key(q){return P+'#'+q.dataset.qi}
-var qs=[].slice.call(document.querySelectorAll('.qa'));
+var qs=[].slice.call(document.querySelectorAll('.qa.mc,.qa:has(.sh)'));
 var all=[].slice.call(document.querySelectorAll('.qa'));
 all.forEach(function(q,i){q.dataset.qi=i});
 var pins=g('sd-pins',{});
 qs.forEach(function(q){
   var b=document.createElement('button');b.type='button';b.className='pinb';b.setAttribute('aria-label','تثبيت السؤال');
   b.textContent=pins[key(q)]?'★':'☆';
-  b.onclick=function(e){e.stopPropagation();var p=g('sd-pins',{});var k=key(q);if(p[k]){delete p[k];b.textContent='☆'}else{p[k]=((q.querySelector('.q')||q).textContent||'').slice(0,90);b.textContent='★'}s('sd-pins',p)};
+  b.onclick=function(e){e.stopPropagation();var p=g('sd-pins',{});var k=key(q);if(p[k]){delete p[k];b.textContent='☆'}else{p[k]=(q.querySelector('.q').textContent||'').slice(0,90);b.textContent='★'}s('sd-pins',p)};
   q.appendChild(b)});
 document.addEventListener('click',function(e){
   var b=e.target.closest('.op');
@@ -68,13 +68,10 @@ setTimeout(function(){var d=document.createElement('div');d.className='sc';d.inn
 
 (function(){var f=document.querySelector('.fabs');if(!f)return;var t=document.createElement('button');t.type='button';t.className='fabt';t.textContent='☰';t.setAttribute('aria-label','القائمة');t.onclick=function(){f.classList.toggle('open');t.textContent=f.classList.contains('open')?'✕':'☰'};f.insertBefore(t,f.firstChild)})();
 
-(function(){var P=location.pathname.split('/').pop();if(P===''||P==='index.html'){var s=document.createElement('script');s.src='welcome.js?v=7';s.defer=true;document.body.appendChild(s)}})();
+(function(){var P=location.pathname.split('/').pop();if(P===''||P==='index.html'){var s=document.createElement('script');s.src='welcome.js?v=3';s.defer=true;document.body.appendChild(s)}})();
 
 // stickers
 window.SD_STKLOAD=function(cb){if(window.SD_ALL)return cb(window.SD_ALL);var F=[['stickers.js?v=2','SD_STK'],['stickers2.js?v=1','SD_STK2'],['stickers3.js?v=1','SD_STK3'],['stickers4.js?v=1','SD_STK4'],['stickers5.js?v=1','SD_STK5'],['stickers6.js?v=1','SD_STK6'],['stickers7.js?v=1','SD_STK7'],['stickers8.js?v=1','SD_STK8'],['stickers9.js?v=1','SD_STK9'],['stickers10.js?v=1','SD_STK10']],n=0;function fin(){window.SD_ALL=[].concat(window.SD_STK||[],window.SD_STK2||[],window.SD_STK3||[],window.SD_STK4||[],window.SD_STK5||[],window.SD_STK6||[],window.SD_STK7||[],window.SD_STK8||[],window.SD_STK9||[],window.SD_STK10||[]);window.SD_STK=window.SD_ALL;cb(window.SD_ALL)}F.forEach(function(f){if(window[f[1]]){if(++n===F.length)fin();return}var s=document.createElement('script');s.src=f[0];s.onload=s.onerror=function(){if(++n===F.length)fin()};document.body.appendChild(s)})};
-// warm stickers in idle so the first one shows instantly
-;(function(){function warm(){if(window.SD_ALL)return;window.SD_STKLOAD(function(){})}if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:5000});else window.addEventListener('load',function(){setTimeout(warm,2000)})})();
-
 
 window.SD_CATS={pos:[0,1,4,5,8,21,22,27,15,28,41,34,51,53,55,57,65,66,68,72,59],neg:[13,16,17,23,26,19,3,6,29,42,32,46,54,60,62,69,56,47,58],rep:[10,12,20,7,11,30,35,46,70,56,62,54,60],bad:[2,11,12,20,7,10,30,35,48,49,61,67,71],rev:[14,24,25,19,33,31,45,63,43,50],win:[1,8,22,21,0,28,41,51,57,65,66,68,55],str:[21,22,0,8,27,5,28,57,66,72,53,65],wel:[4,53,52],sur:[9,5,4,0,1,3,6,7,8,14,15,17,24,25,26,27,18,16,29,31,33,34,36,37,38,39,40,43,28,41,44,45,50,55,58,59,63,64,65,66,68,72]};window.SD_PICK=function(a,cat){var m={};try{m=JSON.parse(localStorage.getItem('sd-stkmap')||'{}')}catch(e){}var L=(m[cat]&&m[cat].length?m[cat]:SD_CATS[cat]||SD_CATS.neg).filter(function(i){return a[i]});window.SD_bag=window.SD_bag||{};var g=window.SD_bag[cat]=(window.SD_bag[cat]||[]).filter(function(i){return L.indexOf(i)>-1});if(!g.length){g=L.slice();for(var k=g.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=g[k];g[k]=g[j];g[j]=t}if(g[g.length-1]===window.SD_last&&g.length>1){g.unshift(g.pop())}window.SD_bag[cat]=g}var x=g.pop();window.SD_last=x;return a[x]};
 (function(){var st=document.createElement('style');st.textContent='.stk{position:fixed;bottom:72px;inset-inline-end:10px;width:92px;height:92px;object-fit:cover;border-radius:18px;border:2px solid #fbbf24;z-index:60;pointer-events:none;animation:stkp .35s cubic-bezier(.2,1.5,.4,1) both,stko .4s 2.1s ease forwards;box-shadow:0 6px 18px rgba(0,0,0,.4)}.stki{width:84px;height:84px;object-fit:cover;border-radius:16px;border:2px solid #fbbf24;display:block;margin:10px auto 0}@keyframes stkp{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}@keyframes stko{to{opacity:0;transform:translateY(12px)}}@media print{.stk{display:none}}';document.head.appendChild(st);
@@ -139,76 +136,8 @@ if(window.SD_CATS)Object.keys(SD_CATS).forEach(function(k){SD_CATS[k]=SD_CATS[k]
 // home: exam countdown + per-subject progress bars
 (function(){try{var P=location.pathname.split('/').pop()||'index.html';if(P!=='index.html')return;var L=localStorage;
 function go(){var h=document.querySelector('.hero:not(.s)');if(!h||h.querySelector('.exc'))return;
+var ed=L.getItem('sd-exam');if(ed){var d=Math.ceil((new Date(ed+'T00:00:00')-new Date())/864e5);if(d>=0){var c=document.createElement('p');c.className='exc';c.style.cssText='margin:8px 0 0;font-size:14px;color:#fde68a;font-weight:700';c.textContent=d===0?'الامتحان النهارده، بالتوفيق!':'باقي '+d+' يوم على الامتحان';var st=h.querySelector('.stats');if(st)st.parentNode.insertBefore(c,st);else h.appendChild(c)}}
 var pr={};try{pr=JSON.parse(L.getItem('fr2-progress')||'{}')}catch(e){}
-fetch('mcq.json').then(function(r){return r.json()}).then(function(m){var T={},D={},ALL=0,DN=0;m.forEach(function(q){ALL++;var s=q.p.replace(/\d.*$/,'').replace(/^pfb$/,'pf');T[s]=(T[s]||0)+1;var a=pr[q.p];if(a&&a[q.i]&&a[q.i].ok){D[s]=(D[s]||0)+1;DN++}});var sn=document.getElementById('sn');if(sn&&ALL)sn.textContent=DN+'/'+ALL;
+fetch('mcq.json').then(function(r){return r.json()}).then(function(m){var T={},D={};m.forEach(function(q){var s=q.p.replace(/\d.*$/,'').replace(/^pfb$/,'pf');T[s]=(T[s]||0)+1;var a=pr[q.p];if(a&&a[q.i]&&a[q.i].ok)D[s]=(D[s]||0)+1});
 document.querySelectorAll('a.cc[href$=".html"]').forEach(function(a){var s=a.getAttribute('href').replace('.html','');if(!T[s]||a.querySelector('.spb'))return;var n=D[s]||0,b=document.createElement('div');b.className='spb';b.setAttribute('aria-label','التقدم');b.style.cssText='height:5px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden';var i=document.createElement('i');i.style.cssText='display:block;height:100%;border-radius:99px;background:var(--a,#5eead4);width:'+Math.round(n/T[s]*100)+'%';b.appendChild(i);var g=a.querySelector('.go');a.insertBefore(b,g||null);if(g)g.textContent=g.textContent+' · '+n+'/'+T[s]})}).catch(function(){})}
 go();document.addEventListener('DOMContentLoaded',go)}catch(e){}})();
-
-// premium polish (additive CSS only)
-(function(){try{var s=document.createElement('style');s.id='pol';s.textContent='html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}.wrap>main{padding-bottom:96px}::selection{background:rgba(94,234,212,.35);color:#fff}:focus-visible{outline:2px solid #5eead4;outline-offset:2px;border-radius:8px}.ownx a,.ownx button,.ownx span{font-size:11px!important;opacity:.92;box-shadow:0 2px 8px rgba(0,0,0,.35)}.nav a,.cc,.tbtn,.bt,.lb,button{transition:transform .15s ease,box-shadow .2s ease,border-color .2s ease,background-color .2s ease}.cc:active,.nav a:active{transform:scale(.985)}img{max-width:100%;height:auto}table{max-width:100%}pre,code{white-space:pre-wrap;word-break:break-word}.qa,.in,.dt>div{overflow-wrap:anywhere}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}';document.head.appendChild(s)}catch(e){}})();
-
-// tips (only points his material stresses)
-(function(){try{var P=location.pathname.split('/').pop()||'index.html';var T={"law1.html": [["ركّز", "الفرق بين العرف التجاري والعادة التجارية فرق مهم جدًا. متخلطش بينهم في الإجابة 😉"]], "law2.html": [["ركّز", "وجود الربح لوحده مش كفاية تقول إن العمل تجاري. بصّ على طبيعة العمل وشروطه القانونية."], ["نصيحة", "أهمية التفرقة بين الأعمال التجارية والأعمال المدنية جزء مهم جدًا، والسؤال ممكن ييجي بصيغة «اذكر أهمية التفرقة». حضّرها كويس."]], "pf1.html": [["ركّز", "الباب الثاني شراء سلع وخدمات لتسيير الشغل اليومي (أدوات مكتبية وصيانة معتادة)، والباب السادس إنفاق استثماري على أصول زي بناء مدرسة جديدة. الفرق بينهم مهم جدًا."], ["خلي بالك", "فوائد القرض في الباب الثالث من الاستخدامات، وسداد أصل القرض في الباب الثامن."], ["مهم", "صافي الحيازة للأصول المالية مش هو نفسه العجز أو الفائض."]], "pfb1.html": [["ركّز", "الباب الثاني شراء سلع وخدمات لتسيير الشغل اليومي، والباب السادس إنفاق استثماري على أصول. الفرق بينهم مهم جدًا."], ["خلي بالك", "فوائد القرض في الباب الثالث من الاستخدامات، وسداد أصل القرض في الباب الثامن."]], "corp4.html": [["نصيحة", "قبل ما تطلب من الشريك يدفع حصته في الزيادة، لازم يسدد حسابه الجاري المدين الأول. القيد: من النقدية إلى جاري الشريك (المدين)."]]};var s=document.createElement('style');s.textContent='.tipb{margin:12px 0;padding:11px 14px;border-radius:14px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.45);border-inline-start:5px solid #fbbf24;line-height:1.9;font-size:15px}.tipb b{display:inline-block;margin-inline-end:8px;padding:1px 9px;border-radius:99px;background:#fbbf24;color:#1a1a1a;font-size:12px;font-weight:800}.tipw{margin:8px 0 0;padding:6px 10px;border-radius:10px;background:rgba(251,191,36,.12);border:1px dashed rgba(251,191,36,.5);font-size:13.5px}';document.head.appendChild(s);var h=document.querySelector('.hero');if(T[P]&&h){var f=document.createDocumentFragment();T[P].forEach(function(x){var d=document.createElement('div');d.className='tipb';var b=document.createElement('b');b.textContent=x[0];d.appendChild(b);d.appendChild(document.createTextNode(x[1]));f.appendChild(d)});h.after(f)}var n=document.querySelector('nav.nav');if(n&&!n.querySelector('[href="tips.html"]')){var a=document.createElement('a');a.href='tips.html';a.textContent='نصايح';a.style.setProperty('--a','#fbbf24');n.appendChild(a)}new MutationObserver(function(ms){ms.forEach(function(m){var e=m.target;if(e.classList&&e.classList.contains('wrong')){var q=e.closest('.qa');if(q&&!q.querySelector('.tipw')){var w=document.createElement('div');w.className='tipw';w.textContent='نصيحة: غلطة وعدّت 😉 اقرا الإجابة وكمّل.';q.appendChild(w)}}})}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']})}catch(e){}})();
-
-// read-aloud (extra 3): listen button on every question card
-(function(){if(!('speechSynthesis' in window))return;var cur=null;
-var qa2=[].slice.call(document.querySelectorAll('.qa'));
-qa2.forEach(function(q){var qt=q.querySelector('.q');if(!qt)return;
-q.style.position=q.style.position||'relative';
-var b=document.createElement('button');b.type='button';b.className='snb';b.setAttribute('aria-label','استمع');b.textContent='استمع';
-b.style.cssText='position:absolute;top:44px;inset-inline-end:10px;background:none;border:1px solid rgba(94,234,212,.5);border-radius:10px;color:#5eead4;font:700 12px inherit;font-family:inherit;padding:5px 10px;min-height:30px;cursor:pointer;z-index:2';
-b.onclick=function(e){e.stopPropagation();
- if(cur===b){speechSynthesis.cancel();cur=null;b.textContent='استمع';return}
- if(cur)cur.textContent='استمع';speechSynthesis.cancel();
- var cl=q.cloneNode(true);cl.querySelectorAll('.pinb,.snb,.op,.sh,.wab,video,audio,iframe').forEach(function(x){x.remove()});
- cl.querySelectorAll('[hidden]').forEach(function(x){x.remove()});
- var txt=(cl.textContent||'').replace(/\s+/g,' ').trim();if(!txt)return;
- var u=new SpeechSynthesisUtterance(txt.slice(0,1500));u.lang='ar-EG';u.rate=.95;
- u.onend=u.onerror=function(){b.textContent='استمع';if(cur===b)cur=null};
- speechSynthesis.speak(u);cur=b;b.textContent='إيقاف'};
-q.appendChild(b)})})();
-
-// quiet premium motion for answers, cards, results and stickers
-;(function(){if(document.getElementById('sd-anim'))return;var st=document.createElement('style');st.id='sd-anim';st.textContent=[
-".oo,.op{transition:transform .18s ease,background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .25s ease}",
-".oo:active,.op:active{transform:scale(.97)}",
-".oo.ok,.op.ok{animation:sdOk .45s cubic-bezier(.2,.9,.3,1.15)}",
-".oo.no,.op.no{animation:sdNo .4s ease}",
-"@keyframes sdOk{0%{transform:scale(1)}35%{transform:scale(1.04);box-shadow:0 0 0 6px rgba(22,163,74,.16)}100%{transform:scale(1)}}",
-"@keyframes sdNo{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}",
-"#box .pq,#pr-box .pq,#box .cd,#pr-box .cd,#box .res,#pr-box .res,#out .qa{animation:sdIn .3s cubic-bezier(.2,.7,.3,1)}",
-"@keyframes sdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}",
-".cf{animation:sdFlip .35s cubic-bezier(.2,.7,.3,1)}",
-"@keyframes sdFlip{from{opacity:.15;transform:perspective(600px) rotateX(55deg)}to{opacity:1;transform:perspective(600px) rotateX(0)}}",
-".stki{animation:sdPop .45s cubic-bezier(.2,.9,.3,1.2)}",
-"@keyframes sdPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}",
-".nx,.go2,.bt{transition:transform .18s ease,box-shadow .25s ease,background-color .2s ease,color .2s ease}",
-".nx:active,.go2:active,.bt:active{transform:scale(.97)}",
-"@media (prefers-reduced-motion:reduce){.oo,.op,.cf,.pq,.cd,.res,.qa,.stki,.nx,.go2,.bt{animation:none!important;transition:none!important}}"
-].join('\n');document.head.appendChild(st)})();
-// lesson notes
-(function(){try{
-var P2=location.pathname.split('/').pop()||'index.html';
-if(P2==='dash.html'||P2==='index.html')return;
-var qs2=document.querySelectorAll('.qa');
-if(!qs2.length)return;
-var nk='sd-note-lesson-'+P2;
-var nb=document.createElement('div');nb.className='qa';
-nb.style.setProperty('display','block','important');
-nb.style.setProperty('margin','12px 0','important');
-nb.style.setProperty('padding','14px 16px','important');
-nb.style.setProperty('border','1px solid rgba(94,234,212,.35)','important');
-nb.style.setProperty('border-inline-start','7px solid #5eead4','important');
-nb.style.setProperty('border-radius','16px','important');
-nb.style.setProperty('background','linear-gradient(160deg,rgba(15,118,110,.22),rgba(11,42,74,.35))','important');
-nb.style.setProperty('line-height','1.95','important');
-var nl=document.createElement('div');nl.className='q';nl.textContent='ملاحظاتي على الدرس';
-var nt=document.createElement('textarea');
-nt.setAttribute('aria-label',nl.textContent);
-nt.placeholder='اكتب ملاحظاتك هنا... بتتحفظ على جهازك تلقائي';
-nt.style.cssText='width:100%;min-height:90px;margin-top:.6rem;padding:.6rem;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.04);color:inherit;font:inherit;resize:vertical';
-try{nt.value=localStorage.getItem(nk)||''}catch(_){}
-nt.addEventListener('input',function(){try{localStorage.setItem(nk,nt.value)}catch(_){}});
-nb.appendChild(nl);nb.appendChild(nt);
-var mn=document.querySelector('main')||document.body;mn.appendChild(nb);
-}catch(_){}})();

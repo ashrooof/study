@@ -391,6 +391,3 @@ a#t-goalset{color:#7dd3fc!important}
 
 .fabs{flex-direction:row-reverse;flex-wrap:wrap-reverse;align-items:flex-end}.fabs>*:not(.fabt){display:none!important}.fabs.open>*{display:block!important}.fabs .fabt{min-width:44px;padding:0;font-size:18px;line-height:40px}.fabs.open{background:rgba(8,22,43,.96);padding:8px;border-radius:22px;border:1px solid rgba(94,234,212,.3)}
 .ownx{bottom:14px!important;inset-inline-start:62px!important}.ownx a{padding:1px 6px!important}
-
-@media print{.snb{display:none!important}}
-@media print{span.r{position:fixed!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;font-size:340px!important;color:#000!important;opacity:.06!important;z-index:0}}
